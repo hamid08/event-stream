@@ -8,6 +8,7 @@ import (
 
 func main() {
 
+	http.HandleFunc("/", home)
 	http.HandleFunc("/events", events)
 	fmt.Println("Application runing on 9090!")
 	http.ListenAndServe(":9090", nil)
@@ -38,5 +39,8 @@ func events(w http.ResponseWriter, r *http.Request) {
 		// intentional wait
 		time.Sleep(time.Millisecond * 420)
 	}
+}
 
+func home(w http.ResponseWriter, r *http.Request) {
+	http.ServeFile(w, r, "index.html")
 }
