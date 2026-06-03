@@ -12,9 +12,13 @@
     sse.onmessage = function(event){
         resp.innerHTML += event.data + ' ';
     }
-</script>
 
-    
+    sse.onerror = function(e){
+        setTimeout(()=>{
+            resp.innerHTML = ''
+        })
+    }
+</script>
 </body>
 
 </html>
