@@ -12,7 +12,7 @@ func main() {
 	http.HandleFunc("/events", events)
 	fmt.Println("Application running on http://localhost:9090")
 	if err := http.ListenAndServe(":9090", nil); err != nil && err != http.ErrServerClosed {
-		fmt.Errorf("Server error: %v", err)
+		fmt.Printf("Server error: %v", err)
 	}
 
 }
