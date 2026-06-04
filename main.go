@@ -10,8 +10,11 @@ func main() {
 
 	http.HandleFunc("/", home)
 	http.HandleFunc("/events", events)
-	fmt.Println("Application runing on 9090!")
-	http.ListenAndServe(":9090", nil)
+	fmt.Println("Application running on http://localhost:9090")
+	if err := http.ListenAndServe(":9090", nil); err != nil && err != http.ErrServerClosed {
+		fmt.Errorf("Server error: %v", err)
+	}
+
 }
 
 func events(w http.ResponseWriter, r *http.Request) {
@@ -19,16 +22,7 @@ func events(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/event-stream")
 
 	tokens := []string{
-		"this",
-		"is",
-		"a",
-		"live",
-		"event",
-		"test",
-		"from",
-		"dgd",
-		"warsaw",
-		"2026",
+		"hello", "from", "the", "future", "live", "streaming", "demo", "go", "sse", "warsaw2026",
 	}
 
 	for _, token := range tokens {
@@ -36,7 +30,6 @@ func events(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(content))
 		w.(http.Flusher).Flush()
 
-		// intentional wait
 		time.Sleep(time.Millisecond * 420)
 	}
 }
